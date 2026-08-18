@@ -22,7 +22,7 @@ export default function TestForm(){
                 comment: comment,
             });
 
-            if(response.status == 200){
+            if(response.status == 201){
                 setError("");
                 setName("");
                 setEmail("");
