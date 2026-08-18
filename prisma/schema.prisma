@@ -8,7 +8,13 @@ generator client {
 datasource db {
 
   provider = "mongodb"
-
   url      = env("DATABASE_URL")
 
+}
+
+model Comment {
+  id        String @id @default(auto()) @map("_id") @db.ObjectId
+  name      String
+  email     String
+  comment   String
 }
