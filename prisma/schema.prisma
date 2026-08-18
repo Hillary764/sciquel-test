@@ -12,3 +12,10 @@ datasource db {
   url      = env("DATABASE_URL")
 
 }
+
+model Comment{
+  id: number  @id @default(auto()) @map("_id") @db.ObjectId
+  name: string
+  email: string
+  comment: string
+}
