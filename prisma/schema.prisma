@@ -13,9 +13,10 @@ datasource db {
 
 }
 
-model Comment{
-  id        Int         @id @default(auto()) @map("_id") @db.ObjectId
-  name      String
-  email     String
-  comment   String
+model Comment {
+  id          String         @id @default(auto()) @map("_id") @db.ObjectId
+  name        String
+  email       String
+  comment     String
+  timeCreated DateTime       @default(now())
 }
