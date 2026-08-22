@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useState, useEffect } from "react";
 import axios from "axios";
 
 export default function TestForm(){
@@ -9,6 +9,7 @@ export default function TestForm(){
     const [comment, setComment] = useState("");
     const [error, setError] = useState("");
     const [endScreen, setEndscreen] = useState(false);
+    const [index, setIndex] = useState(0);
 
     async function postComment(e: FormEvent){
         e.preventDefault();
@@ -35,6 +36,29 @@ export default function TestForm(){
         }
     }
 
+    async function getComments() {
+        try {
+            const response = await axios.get(`http://localhost:3000/api/comments?index=${index}`);
+            if (response.status == 200) {
+                console.log(response)
+            }
+        }
+
+        catch (err) {
+            console.error(err);
+            setError("Cannot retrieve comments.  Please try again later.")
+        }
+
+    }
+
+    function handleOffsetChange(e: React.ChangeEvent<HTMLInputElement>) {
+        setIndex(parseInt(e.currentTarget.value))
+    }
+
+    useEffect(() => {
+        getComments()
+    }, [index])
+
     return (
         endScreen ? <div>
             <h1>Comment Submitted.</h1>
@@ -57,6 +81,10 @@ export default function TestForm(){
             <p className="p-2 bg-red-300 border-2 border-red-700">{error}</p>
             : <></>}
             <button type="submit">Submit Comment</button>
+        <input type="number" value={index} placeholder="Enter comment offsets" onChange={handleOffsetChange}/>
+        <p>Current index: {index}</p>
         </form>
+
+        
     )
 }
