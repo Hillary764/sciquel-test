@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 export const commentGetSchema = z.object({
-    
+    index: z.number()
 })
 
 export const commentPostSchema = z.object({

@@ -1,17 +1,28 @@
 import { NextRequest, NextResponse } from "next/server";
+import { useSearchParams } from "next/navigation";
 import { prisma } from "@/lib/prisma"
-import { commentPostSchema } from "./schema"
+import { commentGetSchema, commentPostSchema } from "./schema"
 
 export async function GET(req: NextRequest){
     // fill here in
-    const comment = await prisma.comment.findMany({
+    const index = parseInt(req.nextUrl.searchParams.get("index") || "0")
+
+    const getData = commentGetSchema.safeParse({ index: index })
+    if (!getData.success) {
+        return NextResponse.json( {error: "Invalid index" , details: getData.error},
+            {status: 404}
+        )
+    }
+
+    const commentObj = await prisma.comment.findMany({
+        skip: index,
         take: 50,
         orderBy: {
             createdAt: 'desc'
         }
     })
     
-    return NextResponse.json({ test: "success", }, { status: 200 })
+    return NextResponse.json( commentObj, { status: 200 })
 }
 
 export async function POST(req: NextRequest){
